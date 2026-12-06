@@ -128,6 +128,21 @@ try {
   const afterBtn = await clothesNames();
   assert.equal(afterBtn[0], before[0], 'button alternative moved it back up');
   ok('drag-and-drop works by keyboard, and with buttons');
+  // Pointer drag (mouse) on the second clothes item: drag its handle above the first one
+  await page.locator('#cat-clothes').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => window.scrollBy(0, -140));
+  const names2 = await clothesNames();
+  const h2 = await page.getByRole('button', { name: `Przeciągnij, aby zmienić kolejność: ${names2[2]}`, exact: true }).boundingBox();
+  const h0 = await page.getByRole('button', { name: `Przeciągnij, aby zmienić kolejność: ${names2[0]}`, exact: true }).boundingBox();
+  await page.mouse.move(h2.x + h2.width / 2, h2.y + h2.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(h2.x + h2.width / 2, h2.y - 20, { steps: 6 });
+  await page.mouse.move(h0.x + h0.width / 2, h0.y - 4, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+  const afterMouse = await clothesNames();
+  assert.equal(afterMouse[0], names2[2], 'mouse drag moved the third item to the top');
+  ok('drag-and-drop works with the mouse');
   await axeCheck(page, 'packing');
   await shot(page, '04-packing.png', {fullPage: false});
 
@@ -187,6 +202,14 @@ try {
   await shot(page, '08-dashboard.png', {fullPage: true});
   ok('demo data merged, dashboard populated');
 
+  // PWA installability as Chrome sees it (manifest, icons, service worker)
+  const cdp = await context.newCDPSession(page);
+  const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+  // Playwright contexts are incognito-like, which Chrome always reports; any other error is a real problem.
+  await cdp.detach();
+  assert.deepEqual(installabilityErrors.map((e) => e.errorId).filter((id) => id !== 'in-incognito'), [], 'installable PWA');
+  ok('Chrome reports no installability errors');
+
   // 11. Offline: wait for service worker, then go offline and reload
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -228,6 +251,15 @@ try {
   await page.waitForTimeout(400);
   await shot(page, '12-packing-mobile-dark.png');
   ok('English UI, dark theme and mobile viewport render');
+
+  // Print stylesheet: only the list, no chrome
+  await page.setViewportSize({ width: 1000, height: 1200 });
+  await page.emulateMedia({ media: 'print', colorScheme: 'light' });
+  await page.getByRole('heading', { name: /Packing list: / }).waitFor();
+  assert.equal(await page.locator('.topbar').isVisible(), false, 'header hidden in print');
+  await shot(page, '13-print.png');
+  await page.emulateMedia({ media: 'screen' });
+  ok('print layout hides navigation and shows the title');
 
   assert.deepEqual(errors.filter((e) => !/favicon/i.test(e)), [], 'no console/page errors');
   ok('no console errors');

@@ -189,6 +189,7 @@ Zmienna `BASE_PATH` ustawia `base` Vite oraz `scope` i `start_url` manifestu PWA
 - Brak synchronizacji między urządzeniami (dane są lokalne; służy do tego eksport/import).
 - Przeciąganie działa w obrębie jednej kategorii (lub jednego dnia planu); przeniesienie punktu planu na inny dzień robi się w edycji.
 - Szablony pakowania są uproszczone i nie uwzględniają pogody ani celu poza rodzajem wyjazdu.
+- Nazwy pozycji z szablonu zapisują się w języku obowiązującym w chwili tworzenia podróży (to dane użytkownika, nie tłumaczy się ich później).
 - Test dostępności jest automatyczny (axe), bez ręcznego testu z czytnikiem ekranu.
 
 ## Licencja

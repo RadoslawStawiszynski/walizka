@@ -82,6 +82,21 @@ describe('TripForm', () => {
   });
 });
 
+describe('TripForm (edit)', () => {
+  it('prefills the form and rescales the packing list after adding a traveller', async () => {
+    const user = userEvent.setup();
+    const trip = demo.trips[0];
+    renderApp(`/trips/${trip.id}/edit`, { data: demo });
+    expect(screen.getByLabelText('Nazwa podróży')).toHaveValue(trip.name);
+    const underwear = demo.items.find((i) => i.tripId === trip.id && i.templateKey === 'underwear')!;
+    await user.click(screen.getByRole('button', { name: 'Dodaj osobę' }));
+    await user.type(screen.getByLabelText('Podróżny 3'), 'Kuba');
+    await user.click(screen.getByRole('button', { name: 'Zapisz' }));
+    await waitFor(() => expect(useWalizka.getState().trips[0].travellers).toHaveLength(3));
+    expect(useWalizka.getState().items.find((i) => i.id === underwear.id)!.qty).toBe(underwear.qty / 2 * 3);
+  });
+});
+
 describe('Packing page', () => {
   const tripId = () => demo.trips[0].id;
 
