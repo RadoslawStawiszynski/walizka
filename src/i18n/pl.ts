@@ -178,7 +178,7 @@ export const pl = {
   'bud.share': 'Udział',
   'bud.settle': 'Rozliczenie',
   'bud.settled': 'Wszyscy są kwita.',
-  'bud.owes': '{from} oddaje {to}: {amount}',
+  'bud.owes': 'Przelew: {from} → {to}, {amount}',
   'bud.expenses': 'Wydatki',
   'bud.add': 'Dodaj wydatek',
   'bud.empty': 'Brak wydatków. Dodaj pierwszy.',
@@ -259,7 +259,7 @@ export const pl = {
   'common.optional': 'opcjonalnie',
   'common.notFound': 'Nie znaleziono strony.',
   'common.home': 'Wróć na stronę główną',
-  'common.you': 'Ty',
+  'common.you': 'Ja',
   'common.print': 'Drukuj',
   'footer.text': 'Walizka: projekt portfolio. MIT.',
 } as const;

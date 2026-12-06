@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
+  build: { chunkSizeWarningLimit: 700 },
   base,
   plugins: [
     react(),

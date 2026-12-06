@@ -179,7 +179,7 @@ export const en: Record<keyof Dict, string> = {
   'bud.share': 'Share',
   'bud.settle': 'Settling up',
   'bud.settled': 'Everyone is even.',
-  'bud.owes': '{from} pays {to}: {amount}',
+  'bud.owes': 'Transfer: {from} → {to}, {amount}',
   'bud.expenses': 'Expenses',
   'bud.add': 'Add expense',
   'bud.empty': 'No expenses yet. Add the first one.',
@@ -260,7 +260,7 @@ export const en: Record<keyof Dict, string> = {
   'common.optional': 'optional',
   'common.notFound': 'Page not found.',
   'common.home': 'Back to the home page',
-  'common.you': 'You',
+  'common.you': 'Me',
   'common.print': 'Print',
   'footer.text': 'Walizka: a portfolio project. MIT.',
 };
